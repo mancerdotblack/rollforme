@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll For Me · Book a game master</title>
+<meta name="description" content="Roll For Me: book a game master and show up to play. Opening soon.">
+<meta property="og:title" content="Roll For Me">
+<meta property="og:description" content="Book a game master. Show up and play. Opening soon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpolygon points='100,10 178,55 178,145 100,190 22,145 22,55' fill='%230d0c10' stroke='%23e8a33d' stroke-width='12' stroke-linejoin='round'/%3E%3Cpolygon points='100,42 152,134 48,134' fill='none' stroke='%23e8a33d' stroke-width='10' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<style>
+  :root {
+    --bg: #0d0c10;
+    --ink: #ece6da;
+    --dim: #8f877b;
+    --ember: #e8a33d;
+    --crit: #ffd27a;
+    --fumble: #d4574a;
+    --line: #2a2730;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 42%, rgba(232,163,61,0.10), transparent 70%),
+      radial-gradient(circle, rgba(236,230,218,0.05) 1px, transparent 1.4px) 0 0 / 22px 22px,
+      var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 24px 24px;
+    gap: 28px;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin: 0;
+  }
+  .eyebrow b { color: var(--ember); font-weight: 600; }
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(3rem, 11vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  h1 .dot { color: var(--ember); }
+  .tagline {
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3.2vw, 1.45rem);
+    color: var(--ink);
+    opacity: 0.85;
+    max-width: 34ch;
+    margin: -8px 0 0;
+    line-height: 1.4;
+  }
+
+  .die {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    width: clamp(150px, 38vw, 220px);
+    aspect-ratio: 1;
+    color: var(--ember);
+    border-radius: 50%;
+    transition: transform 0.2s ease, filter 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .die:hover { transform: translateY(-3px) scale(1.02); }
+  .die:focus-visible { outline: 2px dashed var(--ember); outline-offset: 10px; }
+  .die svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .die .face { fill: #15131a; }
+  .die .edges { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
+  .die .inner { fill: rgba(232,163,61,0.06); }
+  .die text {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+    font-size: 40px;
+    fill: var(--ink);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .die.rolling svg { animation: tumble 0.95s cubic-bezier(.2,.7,.3,1); }
+  @keyframes tumble {
+    0%   { transform: rotate(0) scale(1); }
+    35%  { transform: rotate(260deg) scale(0.86); }
+    70%  { transform: rotate(640deg) scale(1.06); }
+    100% { transform: rotate(720deg) scale(1); }
+  }
+  .die.crit { color: var(--crit); filter: drop-shadow(0 0 18px rgba(255,210,122,0.55)); }
+  .die.fumble { color: var(--fumble); filter: drop-shadow(0 0 14px rgba(212,87,74,0.45)); }
+
+  .result {
+    min-height: 1.6em;
+    margin: -6px 0 0;
+    font-size: 1.02rem;
+    color: var(--dim);
+    max-width: 36ch;
+  }
+  .hint {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin: -14px 0 0;
+  }
+
+  .pitch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 26px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+    color: var(--ink);
+    opacity: 0.8;
+  }
+  .pitch li::before { content: "◆"; color: var(--ember); font-size: 0.6em; margin-right: 0.6em; vertical-align: 0.2em; }
+
+  footer {
+    padding: 22px 24px 28px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .die.rolling svg { animation: none; }
+    .die, .die:hover { transition: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Tabletop games, booked &middot; <b>Opening soon</b></p>
+
+  <h1>Roll for me<span class="dot">.</span></h1>
+
+  <p class="tagline">Book a game master. Show up and play. A seat at a real table, or a table just for you.</p>
+
+  <button class="die" id="die" type="button" aria-label="Roll a twenty-sided die">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <polygon class="face" points="100,10 178,55 178,145 100,190 22,145 22,55"/>
+      <polygon class="inner" points="100,42 152,134 48,134"/>
+      <g class="edges">
+        <polygon points="100,10 178,55 178,145 100,190 22,145 22,55"/>
+        <polygon points="100,42 152,134 48,134"/>
+        <path d="M100,42 L100,10 M100,42 L22,55 M100,42 L178,55
+                 M48,134 L22,55 M48,134 L22,145 M48,134 L100,190
+                 M152,134 L178,55 M152,134 L178,145 M152,134 L100,190"/>
+      </g>
+      <text id="num" x="100" y="106">20</text>
+    </svg>
+  </button>
+  <p class="hint" id="hint">Tap to roll</p>
+  <p class="result" id="result" aria-live="polite"></p>
+
+  <ul class="pitch">
+    <li>Vetted game masters</li>
+    <li>Solo or full party</li>
+    <li>Online or at the table</li>
+  </ul>
+</main>
+
+<footer>rollfor.me &middot; a new place to find your next game</footer>
+
+<script>
+(function () {
+  var die = document.getElementById('die');
+  var num = document.getElementById('num');
+  var result = document.getElementById('result');
+  var hint = document.getElementById('hint');
+  var rolling = false;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function d20() {
+    // Unbiased 1–20 via rejection sampling
+    var buf = new Uint8Array(1);
+    do { crypto.getRandomValues(buf); } while (buf[0] >= 240);
+    return (buf[0] % 20) + 1;
+  }
+
+  function line(n) {
+    if (n === 20) return 'Natural 20. Book that session.';
+    if (n === 1)  return 'Natural 1. Your GM is already writing this into the story.';
+    if (n >= 16)  return n + '. Nicely done. The dragon looks concerned.';
+    if (n >= 11)  return n + '. Respectable. The innkeeper nods.';
+    if (n >= 6)   return n + '. Not great, not terrible.';
+    return n + '. The goblins look unimpressed.';
+  }
+
+  function settle(n) {
+    num.textContent = n;
+    die.classList.toggle('crit', n === 20);
+    die.classList.toggle('fumble', n === 1);
+    result.textContent = line(n);
+    rolling = false;
+  }
+
+  die.addEventListener('click', function () {
+    if (rolling) return;
+    rolling = true;
+    hint.style.visibility = 'hidden';
+    die.classList.remove('crit', 'fumble');
+    var final = d20();
+
+    if (reduced) { settle(final); return; }
+
+    die.classList.remove('rolling');
+    void die.offsetWidth; // restart animation
+    die.classList.add('rolling');
+    result.textContent = '';
+    var flicker = setInterval(function () { num.textContent = d20(); }, 55);
+    setTimeout(function () {
+      clearInterval(flicker);
+      die.classList.remove('rolling');
+      settle(final);
+    }, 950);
+  });
+})();
+</script>
+</body>
+</html>
