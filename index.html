@@ -146,6 +146,10 @@
     letter-spacing: 0.06em;
     border-top: 1px solid var(--line);
   }
+  footer p { margin: 0; }
+  footer .gm { font-size: 0.92rem; color: var(--ink); opacity: 0.85; margin-bottom: 8px; letter-spacing: 0.02em; }
+  footer a { color: var(--ember); text-decoration: none; border-bottom: 1px solid rgba(232,163,61,0.4); }
+  footer a:hover, footer a:focus-visible { border-bottom-color: var(--ember); }
 
   @media (prefers-reduced-motion: reduce) {
     .die.rolling svg { animation: none; }
@@ -185,8 +189,11 @@
   </ul>
 </main>
 
-<footer>rollfor.me &middot; a new place to find your next game</footer>
-
+<footer>
+  <p class="gm">Run games? We&rsquo;d love to hear from you: <a href="mailto:d20@rollfor.me">d20@rollfor.me</a></p>
+  <p>rollfor.me &middot; a new place to find your next game</p>
+</footer>
+  
 <script>
 (function () {
   var die = document.getElementById('die');
